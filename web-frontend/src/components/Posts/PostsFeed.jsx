@@ -25,13 +25,13 @@ const PostsFeed = ({ onViewProfile }) => {
     try {
       setLoading(true);
       const response = await axios.get(`http://localhost:5000/api/posts?page=${pageNum}&limit=10`);
-      
+
       if (pageNum === 1) {
         setPosts(response.data.posts);
       } else {
         setPosts(prev => [...prev, ...response.data.posts]);
       }
-      
+
       setHasMore(response.data.pagination.hasNext);
       setPage(pageNum);
       setError('');
@@ -82,8 +82,8 @@ const PostsFeed = ({ onViewProfile }) => {
   const handleLikePost = async (postId) => {
     try {
       const response = await axios.post(`http://localhost:5000/api/posts/${postId}/like`);
-      setPosts(prev => prev.map(post => 
-        post._id === postId 
+      setPosts(prev => prev.map(post =>
+        post._id === postId
           ? { ...post, likes: response.data.likes }
           : post
       ));
@@ -97,17 +97,17 @@ const PostsFeed = ({ onViewProfile }) => {
       const response = await axios.post(`http://localhost:5000/api/posts/${postId}/comment`, {
         text: commentText
       });
-      setPosts(prev => prev.map(post => 
-        post._id === postId 
+      setPosts(prev => prev.map(post =>
+        post._id === postId
           ? { ...post, comments: response.data.comments }
           : post
       ));
       return { success: true };
     } catch (error) {
       console.error('Error adding comment:', error);
-      return { 
-        success: false, 
-        message: error.response?.data?.message || 'Failed to add comment' 
+      return {
+        success: false,
+        message: error.response?.data?.message || 'Failed to add comment'
       };
     }
   };
@@ -236,14 +236,34 @@ const PostsFeed = ({ onViewProfile }) => {
                     onClick={loadMorePosts}
                     disabled={loading}
                     style={{
-                      borderColor: 'var(--color-primary)',
-                      color: 'var(--color-primary)',
+                      position: 'relative',
+                      overflow: 'hidden',
+                      border: '1px solid #D4AF37',
+                      color: loading ? '#FFFFFF' : '#D4AF37',
+                      background: loading ? '#0D6EFD' : 'transparent',
                       borderRadius: 'var(--border-radius-lg)',
-                      padding: 'var(--spacing-sm) var(--spacing-xl)'
+                      padding: 'var(--spacing-sm) var(--spacing-xl)',
+                      fontWeight: '600',
+                      boxShadow: '0 0 12px rgba(212, 175, 55, 0.35)',
+                      transition: 'all 0.3s ease',
+                      animation: 'goldenGlow 2s infinite ease-in-out'
                     }}
                   >
-                    {loading ? 'Loading...' : 'Load More Posts'}
+                    {loading ? '✨ Loading...' : '✨ Load More Posts'}
                   </Button>
+
+                  <style>
+                    {`
+      @keyframes goldenGlow {
+        0%, 100% {
+          box-shadow: 0 0 5px rgba(212, 175, 55, 0.25);
+        }
+        50% {
+          box-shadow: 0 0 18px rgba(255, 215, 0, 0.75);
+        }
+      }
+    `}
+                  </style>
                 </div>
               )}
 
@@ -275,7 +295,7 @@ const PostsFeed = ({ onViewProfile }) => {
           <Button
             onClick={confirmDeletePost}
             disabled={deleting}
-            style={{ backgroundColor:  'var(--color-danger)' , borderColor:  'var(--color-danger)'  }}
+            style={{ backgroundColor: 'var(--color-danger)', borderColor: 'var(--color-danger)' }}
           >
             {deleting ? 'Deleting…' : 'Delete post'}
           </Button>
