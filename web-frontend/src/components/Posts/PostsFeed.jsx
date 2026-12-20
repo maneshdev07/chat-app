@@ -5,6 +5,7 @@ import PostCard from './PostCard';
 import CreatePost from './CreatePost';
 import axios from 'axios';
 import { Sparkles, FileText } from 'lucide-react';
+import { API_BASE } from '../../utils/media';
 
 const PostsFeed = ({ onViewProfile }) => {
   const { user } = useAuth();
@@ -24,7 +25,7 @@ const PostsFeed = ({ onViewProfile }) => {
   const fetchPosts = async (pageNum = 1) => {
     try {
       setLoading(true);
-      const response = await axios.get(`http://localhost:5000/api/posts?page=${pageNum}&limit=10`);
+      const response = await axios.get(`${API_BASE}/api/posts?page=${pageNum}&limit=10`);
 
       if (pageNum === 1) {
         setPosts(response.data.posts);
@@ -55,7 +56,7 @@ const PostsFeed = ({ onViewProfile }) => {
         if (fields.description) formData.append('content', fields.description);
         mediaFiles.forEach(item => formData.append('media', item.file));
 
-        response = await axios.post('http://localhost:5000/api/posts', formData, {
+        response = await axios.post(`${API_BASE}/api/posts`, formData, {
           headers: { 'Content-Type': 'multipart/form-data' },
           onUploadProgress: (e) => {
             if (e.total && onProgress) {
@@ -64,7 +65,7 @@ const PostsFeed = ({ onViewProfile }) => {
           }
         });
       } else {
-        response = await axios.post('http://localhost:5000/api/posts', fields);
+        response = await axios.post(`${API_BASE}/api/posts`, fields);
       }
 
       setPosts(prev => [response.data.post, ...prev]);
@@ -81,7 +82,7 @@ const PostsFeed = ({ onViewProfile }) => {
 
   const handleLikePost = async (postId) => {
     try {
-      const response = await axios.post(`http://localhost:5000/api/posts/${postId}/like`);
+      const response = await axios.post(`${API_BASE}/api/posts/${postId}/like`);
       setPosts(prev => prev.map(post =>
         post._id === postId
           ? { ...post, likes: response.data.likes }
@@ -94,7 +95,7 @@ const PostsFeed = ({ onViewProfile }) => {
 
   const handleAddComment = async (postId, commentText) => {
     try {
-      const response = await axios.post(`http://localhost:5000/api/posts/${postId}/comment`, {
+      const response = await axios.post(`${API_BASE}/api/posts/${postId}/comment`, {
         text: commentText
       });
       setPosts(prev => prev.map(post =>
@@ -120,7 +121,7 @@ const PostsFeed = ({ onViewProfile }) => {
     if (!postToDelete || deleting) return;
     setDeleting(true);
     try {
-      await axios.delete(`http://localhost:5000/api/posts/${postToDelete}`);
+      await axios.delete(`${API_BASE}/api/posts/${postToDelete}`);
       setPosts(prev => prev.filter(post => post._id !== postToDelete));
       setPostToDelete(null);
     } catch (error) {

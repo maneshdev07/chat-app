@@ -9,6 +9,7 @@ import PublicProfile from '../Shared/PublicProfile';
 import PostsFeed from '../Posts/PostsFeed';
 import axios from 'axios';
 import { MessageCircle, Newspaper } from 'lucide-react';
+import { API_BASE } from '../../utils/media';
 
 const Dashboard = () => {
   const { profileVersion } = useSocket();
@@ -36,7 +37,7 @@ const Dashboard = () => {
 
   const fetchConversations = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/messages/conversations');
+      const response = await axios.get(`${API_BASE}/api/messages/conversations`);
       setConversations(response.data.conversations);
     } catch (error) {
       console.error('Error fetching conversations:', error);
@@ -45,7 +46,7 @@ const Dashboard = () => {
 
   const fetchUsers = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/users');
+      const response = await axios.get(`${API_BASE}/api/users`);
       setUsers(response.data.users);
     } catch (error) {
       console.error('Error fetching users:', error);

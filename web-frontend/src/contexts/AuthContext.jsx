@@ -1,7 +1,8 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import axios from 'axios';
+import { API_BASE } from '../utils/media';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = `${API_BASE}/api`;
 
 const AuthContext = createContext(undefined);
 

@@ -4,7 +4,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import axios from 'axios';
 import CameraCapture from '../Chat/CameraCapture';
 import ImageCropModal from '../Shared/ImageCropModal';
-import { mediaUrl } from '../../utils/media';
+import { API_BASE, mediaUrl } from '../../utils/media';
 import { LANGUAGES } from '../../utils/languages';
 import { ImagePlus, Camera, Save, Image as ImageIcon, Trash2 } from 'lucide-react';
 
@@ -76,7 +76,7 @@ const UserProfile = ({ onClose }) => {
     setMessage('');
 
     try {
-      const response = await axios.put('http://localhost:5000/api/users/profile', {
+      const response = await axios.put(`${API_BASE}/api/users/profile`, {
         username: formData.username,
         gender: formData.gender,
         dateOfBirth: formData.dateOfBirth || null,
@@ -130,7 +130,7 @@ const UserProfile = ({ onClose }) => {
     formData.append('avatar', file);
 
     try {
-      const response = await axios.post('http://localhost:5000/api/users/avatar', formData, {
+      const response = await axios.post(`${API_BASE}/api/users/avatar`, formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
@@ -163,7 +163,7 @@ const UserProfile = ({ onClose }) => {
     try {
       const formData = new FormData();
       formData.append('banner', file);
-      const response = await axios.post('http://localhost:5000/api/users/banner', formData, {
+      const response = await axios.post(`${API_BASE}/api/users/banner`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       updateUser({ banner: response.data.banner });
@@ -180,7 +180,7 @@ const UserProfile = ({ onClose }) => {
   const handleRemoveBanner = async () => {
     setBannerBusy(true);
     try {
-      await axios.delete('http://localhost:5000/api/users/banner');
+      await axios.delete(`${API_BASE}/api/users/banner`);
       updateUser({ banner: '' });
       setMessage('Banner removed.');
       setMessageType('success');

@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-export const API_BASE = 'http://localhost:5000';
+export const API_BASE = 'https://chat-app-api-kqk7.onrender.com';
 
 // Resolve a stored upload path (/uploads/...) to an absolute URL
 export const mediaUrl = (url) => {

@@ -6,7 +6,7 @@ import { useSocket } from '../../contexts/SocketContext';
 import MessageBubble from './MessageBubble';
 import axios from 'axios';
 import { initDB, saveConversationMessages, getConversationMessages, makeConversationKey } from '../../utils/offlineCache';
-import { ACCEPTED_MEDIA, DOCUMENT_MIMES, DOCUMENT_EXTENSIONS, isImageFile, isVideoFile, isDocumentFile, getFileKind, fileKindIcon, formatBytes, mediaUrl } from '../../utils/media';
+import { ACCEPTED_MEDIA, DOCUMENT_MIMES, DOCUMENT_EXTENSIONS, isImageFile, isVideoFile, isDocumentFile, getFileKind, fileKindIcon, formatBytes, mediaUrl, API_BASE } from '../../utils/media';
 import CameraCapture from '../Chat/CameraCapture';
 import EmojiStickerPanel from '../Chat/EmojiStickerPanel';
 import AttachmentMenu from '../Chat/AttachmentMenu';
@@ -58,7 +58,7 @@ const ChatWindow = ({ selectedUser, onBack, onViewProfile }) => {
 
   const fetchRecipientSettings = async () => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/users/${selectedUser._id}`);
+      const response = await axios.get(`${API_BASE}/api/users/${selectedUser._id}`);
       setRecipientAutoTranslate(response.data.user?.autoTranslate ?? false);
       setRecipientPreferredLanguage(response.data.user?.preferredLanguage || 'en');
     } catch (error) {
@@ -95,7 +95,7 @@ const ChatWindow = ({ selectedUser, onBack, onViewProfile }) => {
   const fetchMessages = async () => {
     setLoading(true);
     try {
-      const response = await axios.get(`http://localhost:5000/api/messages/conversation/${selectedUser._id}`);
+      const response = await axios.get(`${API_BASE}/api/messages/conversation/${selectedUser._id}`);
       const msgs = response.data.messages;
       setConversationMessages(msgs);
       setUsingOfflineCache(false);
@@ -113,7 +113,7 @@ const ChatWindow = ({ selectedUser, onBack, onViewProfile }) => {
       saveConversationMessages(cacheKey, msgs).catch(() => {});
       
       // Mark messages as read
-      await axios.put(`http://localhost:5000/api/messages/mark-read/${selectedUser._id}`);
+      await axios.put(`${API_BASE}/api/messages/mark-read/${selectedUser._id}`);
     } catch (error) {
       console.error('Error fetching messages:', error);
       // Load from offline cache if available
@@ -254,7 +254,7 @@ const ChatWindow = ({ selectedUser, onBack, onViewProfile }) => {
     if (!selectedUser || clearing) return;
     setClearing(true);
     try {
-      await axios.delete(`http://localhost:5000/api/messages/clear/${selectedUser._id}`);
+      await axios.delete(`${API_BASE}/api/messages/clear/${selectedUser._id}`);
       setConversationMessages([]);
       setShowClearConfirm(false);
     } catch (error) {
@@ -297,7 +297,7 @@ const ChatWindow = ({ selectedUser, onBack, onViewProfile }) => {
       setUploadError('');
 
       try {
-        const response = await axios.post('http://localhost:5000/api/messages/send-file', formData, {
+        const response = await axios.post(`${API_BASE}/api/messages/send-file`, formData, {
           headers: { 'Content-Type': 'multipart/form-data' },
           onUploadProgress: (e) => {
             if (e.total) setUploadProgress(Math.round((e.loaded * 100) / e.total));
