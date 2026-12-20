@@ -4,6 +4,7 @@ import { useSocket } from '../../contexts/SocketContext';
 import MessageBubble from '../Chat/MessageBubbleWithStatus';
 import TypingBar from '../Chat/TypingBar';
 import ConversationListItem from '../Chat/ConversationListItem';
+import { API_BASE } from '../../utils/media';
 import { 
   initializeSocketEvents,
   sendMessageViaSocket,
@@ -160,9 +161,8 @@ const ChatWindowExample = ({ selectedUser, onBack }) => {
   const fetchMessages = async () => {
     setLoading(true);
     try {
-      // Replace with your actual API endpoint
       const response = await fetch(
-        `https://api.example.com/messages/${selectedUser._id}`
+        `${API_BASE}/api/messages/conversation/${selectedUser._id}`
       );
       const data = await response.json();
       setMessages(data.messages);
