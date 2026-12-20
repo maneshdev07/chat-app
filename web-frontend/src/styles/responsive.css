@@ -1,0 +1,230 @@
+/* ============================================================
+   Responsive Design — ChatPost
+   Breakpoints: 320 / 375 / 425 / 768 / 1024 / 1440
+   ============================================================ */
+
+/* ---------- Base mobile-first rules ---------- */
+html, body {
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+img, video {
+  max-width: 100%;
+}
+
+/* Touch-friendly minimums */
+button, .btn, [role="button"], .msg-menu-item, .chat-panel-item {
+  min-height: 40px;
+}
+
+/* Layout shells (previously inline heights — now class-driven for dvh support) */
+.sidebar-shell { height: 100vh; }
+.sidebar-outer { height: 100vh; }
+.sidebar-list { height: calc(100vh - 200px); overflow-y: auto; }
+.user-profile-root { height: 100vh; overflow-y: auto; }
+.chat-window-root { height: 100vh; }
+.public-profile-root { height: 100vh; }
+
+/* ---------- Mobile Small (<=320px) ---------- */
+@media (max-width: 320px) {
+  :root {
+    --spacing-md: 12px;
+    --spacing-lg: 16px;
+    --spacing-xl: 20px;
+  }
+  .card-body { padding: 14px !important; }
+  .chat-sticker { font-size: 2.2rem; }
+  .message-bubble { max-width: 82% !important; }
+  .public-post-grid { grid-template-columns: repeat(2, 1fr); }
+  .forward-modal-card, .msg-menu { min-width: 130px; }
+  .chat-file-name { max-width: 110px; }
+  .post-media-size { font-size: 0.65rem; }
+}
+
+/* ---------- Mobile Medium (321px–375px) ---------- */
+@media (min-width: 321px) and (max-width: 375px) {
+  .card-body { padding: 16px !important; }
+  .chat-sticker { font-size: 2.6rem; }
+  .message-bubble { max-width: 80% !important; }
+  .public-post-grid { grid-template-columns: repeat(2, 1fr); }
+  .chat-media-name { max-width: 160px; }
+  .msg-menu { min-width: 140px; }
+  .app-toast { font-size: 0.8rem; padding: 8px 14px; }
+}
+
+/* ---------- Mobile Large (376px–425px) ---------- */
+@media (min-width: 376px) and (max-width: 425px) {
+  .card-body { padding: 18px !important; }
+  .chat-sticker { font-size: 2.8rem; }
+  .public-post-grid { grid-template-columns: repeat(2, 1fr); }
+  .typing-bar { padding: 10px 12px; }
+}
+
+/* ---------- Shared mobile rules (<=768px) ---------- */
+@media (max-width: 768px) {
+  /* Dashboard panes handled via d-none/d-md-* classes in Dashboard.jsx */
+
+  /* Sidebar */
+  .sidebar-shell { height: 100vh; height: 100dvh; }
+  .sidebar-outer { height: 100vh; height: 100dvh; }
+  /* Posts tab: collapse sidebar to just the nav tabs so the feed isn't pushed below the fold */
+  .tab-posts .sidebar-outer { height: auto; }
+  .tab-posts .sidebar-outer > div:last-child { display: none; }
+  .sidebar-list { height: calc(100vh - 190px); height: calc(100dvh - 190px); }
+  .user-profile-root { height: 100vh; height: 100dvh; }
+
+  /* Chat window */
+  .chat-window-root {
+    height: 100vh;
+    height: 100dvh;
+  }
+  .chat-messages-area {
+    max-height: none;
+    padding: 12px 10px !important;
+  }
+
+  /* Compact input bar — icon buttons + auto-growing field (sizes in premium.css) */
+  .chat-input-form { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+  /* Message bubbles */
+  .message-bubble { max-width: 78% !important; }
+  .chat-sticker { font-size: 2.6rem; }
+
+  /* Chat header */
+  .chat-header-row { padding: 10px 12px !important; }
+
+  /* Posts */
+  .posts-feed-root { padding: 12px 8px !important; }
+  .posts-container { padding: 0 4px; }
+  .posts-container .card { margin-bottom: 12px; }
+  .card-body { padding: 16px !important; }
+  .post-media-grid.single .post-media-item { max-height: 60vh; }
+  .post-media-image { max-height: 60vh; object-fit: contain; }
+  .post-media-video { max-height: 60vh; }
+
+  /* Post action row wraps nicely */
+  .post-actions-row { flex-wrap: wrap; gap: 8px; }
+
+  /* Comments */
+  .comments-list { max-height: 240px; }
+
+  /* User profile page */
+  .user-profile-root > .p-4 { padding: 12px !important; }
+  .user-profile-root .profile-avatar { width: 88px !important; height: 88px !important; font-size: 2rem !important; }
+
+  /* Public profile */
+  .public-profile-root { height: 100vh; height: 100dvh; }
+  .public-profile-header { flex-wrap: wrap; gap: 12px; }
+  .public-profile-root .p-4 { padding: 16px !important; }
+  .public-profile-header h4 { font-size: 1.25rem; word-break: break-word; }
+  .public-profile-header .btn { font-size: 0.8rem; padding: 4px 10px; white-space: nowrap; }
+  .public-post-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+
+  /* Auth pages: prevent iOS zoom on input focus */
+  .login-input, .register-input, .login-input:focus, .register-input:focus { font-size: 16px !important; }
+
+  /* Modals fit viewport */
+  .modal-dialog { margin: 12px; }
+  .modal-content { max-height: calc(100vh - 24px); overflow-y: auto; }
+
+  /* Forward/share modal list */
+  .forward-list { max-height: 45vh; }
+
+  /* Notification banner doesn't cover content */
+  .reward-banner {
+    top: 8px;
+    right: 8px;
+    left: 8px;
+    max-width: none;
+  }
+
+  /* Message action menu opens fully inside viewport (downward on small screens) */
+  .msg-menu {
+    top: calc(100% + 6px);
+    bottom: auto;
+    max-width: calc(100vw - 24px);
+    max-height: 50vh;
+  }
+  .translate-submenu { max-height: 180px; }
+
+  /* Posts header wraps */
+  .posts-header-row { row-gap: 8px; }
+  .posts-header-row h2 { font-size: 1.35rem; }
+
+  /* Post header (avatar + name + menu) */
+  .post-actions-row { flex-wrap: wrap; }
+
+  /* Smaller media preview thumbs inside Create Post modal */
+  .media-preview-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+  .media-preview-item img, .media-preview-item video { height: 72px; }
+
+  /* Chat pending attachments */
+  .chat-pending-item { width: 64px; height: 64px; }
+
+  /* Public profile avatar scales down */
+  .public-profile-header > div:first-child {
+    width: 76px !important;
+    height: 76px !important;
+    font-size: 1.5rem !important;
+  }
+
+  /* Emoji/sticker panel usable on small screens */
+  .chat-panel-grid { max-height: 200px; }
+  .chat-panel { margin: 0 4px 8px; }
+}
+
+/* ---------- Tablet (426px–768px) ---------- */
+@media (min-width: 426px) and (max-width: 768px) {
+  .message-bubble { max-width: 75% !important; }
+  .posts-container .card { margin-bottom: 16px; }
+  .public-post-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- Laptop (769px–1024px) ---------- */
+@media (min-width: 769px) and (max-width: 1024px) {
+  /* Two-column dashboard already active via Bootstrap md/lg classes.
+     Slightly narrower sidebar keeps chat readable. */
+  .card-body { padding: 20px !important; }
+  .posts-container { max-width: 720px; margin: 0 auto; }
+}
+
+/* ---------- Laptop Large (1025px–1440px) ---------- */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .posts-container { max-width: 760px; }
+}
+
+/* ---------- Large desktop (>1440px) ---------- */
+@media (min-width: 1441px) {
+  .posts-container { max-width: 780px; }
+}
+
+/* ---------- Safe-area insets (notched phones) ---------- */
+@supports (padding: max(0px)) {
+  @media (max-width: 768px) {
+    .chat-input-form .typing-bar {
+      padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+    .chat-window-root {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+  }
+}
+
+/* ---------- Accessibility: visible focus states ---------- */
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible,
+.form-control:focus-visible {
+  outline: 2px solid var(--color-primary, #6366f1);
+  outline-offset: 2px;
+}
+
+/* Reduce motion for users who prefer it (supplements existing rule) */
+@media (prefers-reduced-motion: reduce) {
+  .message-bubble,
+  .slide-in,
+  .fade-in {
+    animation: none !important;
+  }
+}
